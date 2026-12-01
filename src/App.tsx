@@ -1,15 +1,22 @@
 import { JobList } from './components/JobList'
-import { sampleApplications } from './data/sampleApplications'
+import { useJobApplications } from './hooks/useJobApplications'
 import './App.css'
 
 function App() {
-  return (
-    <main className="app">
-      <h1>Job Application Dashboard</h1>
-      {/* Phase 1: hard-coded data. Swap `[]` in here to exercise the empty state. */}
-      <JobList applications={sampleApplications} />
-    </main>
-  )
+  const { data, loading, error } = useJobApplications()
+
+  if (error) {
+    return <p>Uh oh! Something went wrong</p>
+  } else if (loading) {
+    return <p>Loading applications...</p>
+  } else {
+    return (
+      <main className="app">
+        <h1>Job Application Dashboard</h1>
+        <JobList applications={data} />
+      </main>
+    )
+  }
 }
 
 export default App

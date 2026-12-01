@@ -1,0 +1,122 @@
+[
+  {
+    "id": "tin-lantern-robotics-frontend",
+    "company": "Tin Lantern Robotics",
+    "role": "Senior Front End Engineer",
+    "dateApplied": "2026-10-29",
+    "source": "Ashby (company site)",
+    "status": "Applied - awaiting response",
+    "lastUpdate": "2026-10-29",
+    "notes": "Confirmation email received same day."
+  },
+  {
+    "id": "seventh-heron-health-react",
+    "company": "Seventh Heron Health",
+    "role": "React Developer, Patient Portal",
+    "dateApplied": "2026-10-27",
+    "source": "Greenhouse (company site)",
+    "status": "Phone screen scheduled",
+    "lastUpdate": "2026-11-02",
+    "notes": "Recruiter call booked. Review the accessibility section of the job description beforehand."
+  },
+  {
+    "id": "quiet-otter-software-fullstack",
+    "company": "Quiet Otter Software",
+    "role": "Full Stack Engineer (React / Node)",
+    "dateApplied": "2026-10-27",
+    "source": "Referral",
+    "status": "Interviewing",
+    "lastUpdate": "2026-11-03",
+    "notes": "Passed the technical screen. Pairing session and team interview are next."
+  },
+  {
+    "id": "paper-comet-media-frontend",
+    "company": "Paper Comet Media",
+    "role": "Software Engineer II, Front End",
+    "dateApplied": "2026-10-21",
+    "source": "LinkedIn Easy Apply",
+    "status": "Applied - awaiting response",
+    "lastUpdate": "2026-10-21",
+    "notes": ""
+  },
+  {
+    "id": "brass-fern-energy-ui",
+    "company": "Brass Fern Energy",
+    "role": "UI Engineer, Grid Monitoring Dashboards",
+    "dateApplied": "2026-10-16",
+    "source": "iCIMS (company site)",
+    "status": "Interviewing",
+    "lastUpdate": "2026-10-30",
+    "notes": "Take-home submitted: a small data table with filtering and sorting. Waiting to schedule the review."
+  },
+  {
+    "id": "paper-comet-media-platform",
+    "company": "Paper Comet Media",
+    "role": "Front End Platform Engineer",
+    "dateApplied": "2026-10-09",
+    "source": "Ashby (company site)",
+    "status": "Rejected",
+    "lastUpdate": "2026-10-20",
+    "notes": "Role was filled internally. Recruiter suggested the Software Engineer II opening instead."
+  },
+  {
+    "id": "copper-wren-analytics-angular",
+    "company": "Copper Wren Analytics",
+    "role": "Angular Developer",
+    "dateApplied": "2026-10-02",
+    "source": "Lever (company site)",
+    "status": "Offer received",
+    "lastUpdate": "2026-11-01",
+    "notes": "Written offer received. Decision due by the end of next week."
+  },
+  {
+    "id": "mossy-gate-travel-frontend",
+    "company": "Mossy Gate Travel",
+    "role": "Front End Engineer, Booking Experience",
+    "dateApplied": "2026-09-24",
+    "source": "Greenhouse (company site)",
+    "status": "Withdrawn",
+    "lastUpdate": "2026-10-12",
+    "notes": "Withdrew after the first interview because the role changed to fully on-site."
+  },
+  {
+    "id": "velvet-anchor-commerce-typescript",
+    "company": "Velvet Anchor Commerce",
+    "role": "Software Engineer, TypeScript and Design Systems for Merchant-Facing Storefront Tools",
+    "dateApplied": "2026-09-15",
+    "source": "LinkedIn Easy Apply",
+    "status": "Rejected",
+    "lastUpdate": "2026-09-22",
+    "notes": "Automated rejection email. No feedback provided."
+  },
+  {
+    "id": "plum-harbor-learning-frontend",
+    "company": "Plum Harbor Learning",
+    "role": "Front End Developer",
+    "dateApplied": "2026-08-31",
+    "source": "Company careers page",
+    "status": "Closed - re-apply if interested",
+    "lastUpdate": "2026-10-05",
+    "notes": "Posting was paused for a budget review. Recruiter invited candidates to re-apply when it reopens."
+  },
+  {
+    "id": "silver-thimble-labs-engineer",
+    "company": "Silver Thimble Labs",
+    "role": "Product Engineer",
+    "dateApplied": "2026-08-18",
+    "source": "Referral",
+    "status": "Rejected",
+    "lastUpdate": "2026-09-09",
+    "notes": "Reached the final round. Feedback: strong on front end, wanted more backend experience."
+  },
+  {
+    "id": "amber-kite-finance-react",
+    "company": "Amber Kite Finance",
+    "role": "Senior React Engineer",
+    "dateApplied": "2026-08-04",
+    "source": "Lever (company site)",
+    "status": "Applied - awaiting response",
+    "lastUpdate": "2026-08-04",
+    "notes": "No response yet. Consider following up or closing this one out."
+  }
+]
