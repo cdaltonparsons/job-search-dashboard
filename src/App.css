@@ -28,3 +28,82 @@
   font-weight: 600;
   color: var(--text-h);
 }
+
+.job-form-panel {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.job-form-panel summary {
+  font-weight: 600;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.job-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field label,
+.application-controls label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.job-form input,
+.job-form select,
+.job-form textarea,
+.application-controls select,
+.job-form button {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.job-form [aria-invalid='true'] {
+  border-color: light-dark(#b42318, #f97066);
+}
+
+.field-error {
+  font-size: 0.875rem;
+  color: light-dark(#b42318, #f97066);
+}
+
+.job-form button {
+  justify-self: start;
+  grid-column: 1 / -1;
+  cursor: pointer;
+  border-color: var(--accent-border);
+  color: var(--text-h);
+  background: var(--accent-bg);
+}
+
+.application-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.application-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

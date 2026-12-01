@@ -22,6 +22,9 @@ interface JobListProps {
  * Angular note: `key` is React's version of `trackBy` — it tells the
  * reconciler which DOM nodes belong to which data item across renders.
  */
+// Phase 3 note: this component doesn't need to change. Filtering and
+// sorting happen in App.tsx, which decides what `applications` array to
+// hand down — same reason it doesn't know about `loading`/`error` either.
 export function JobList({ applications }: JobListProps) {
   if (applications.length === 0) {
     return <p className="empty-list">No Applications yet</p>
