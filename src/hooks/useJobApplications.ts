@@ -2,6 +2,14 @@ import { useEffect, useState } from 'react'
 import type { JobApplication } from '../types'
 
 /**
+ * Public demo data by default. `npm run dev` can point this at private data
+ * through VITE_APPLICATIONS_URL in .env.development.local (see README.md).
+ * Vite swaps `import.meta.env.*` for literal values at build time, and
+ * production builds never read that file, so they always ship the demo URL.
+ */
+const APPLICATIONS_URL = import.meta.env.VITE_APPLICATIONS_URL ?? '/job_applications.json'
+
+/**
  * What every consumer of the hook gets back. One object, three fields, and at
  * any moment exactly one of them is the "interesting" one:
  *   - loading true                -> still fetching, `data` not ready yet
@@ -145,7 +153,7 @@ export function useJobApplications(): UseJobApplicationsResult {
     async function loadData() {
       setError(null);
       try {
-        const res = await fetch('/job_applications.json', { signal: controller.signal })
+        const res = await fetch(APPLICATIONS_URL, { signal: controller.signal })
         if (!res.ok) {
           throw new Error(`Failed to load applications: ${res.status}`)
         }

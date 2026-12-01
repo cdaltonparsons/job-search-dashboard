@@ -12,6 +12,14 @@ dist
 dist-ssr
 *.local
 
+# Real job-search data. Never commit these; the public demo data is
+# public/job_applications.json.
+data/job_applications.csv
+public/private/
+
+# Personal interview-prep curriculum.
+React_TypeScript_Deep_Dive_Brief.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
