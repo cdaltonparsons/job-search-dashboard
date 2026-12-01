@@ -14,7 +14,7 @@ dist-ssr
 
 # Real job-search data. Never commit these; the public demo data is
 # public/job_applications.json.
-data/job_applications.csv
+data/
 public/private/
 
 # Personal interview-prep curriculum.

@@ -1,61 +1,34 @@
-import { useState } from 'react'
-import { ApplicationControls } from './components/ApplicationControls'
-import { JobForm } from './components/JobForm'
-import { JobList } from './components/JobList'
-import { useJobApplications } from './hooks/useJobApplications'
+import { Route, Routes } from 'react-router'
+import { Layout } from './components/Layout'
+import { ApplicationDetailPage } from './pages/ApplicationDetailPage'
+import { ApplicationListPage } from './pages/ApplicationListPage'
+import { NewApplicationPage } from './pages/NewApplicationPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 import './App.css'
-import type { JobApplication } from './types'
 
+/**
+ * The route table. Layout has no `path`, which makes it a layout route: it
+ * matches whenever one of its children does and renders that child in its
+ * <Outlet>.
+ *
+ * Order doesn't decide matches. React Router ranks routes by how specific they
+ * are, so "applications/new" beats "applications/:id" even though ":id" would
+ * also match "new".
+ *
+ * Angular note: this is the `Routes` array from RouterModule.forRoot, written
+ * as JSX. <Outlet> plays the role of <router-outlet>.
+ */
 function App() {
-  const { data, loading, error } = useJobApplications()
-
-  const [statusFilter, setStatusFilter] = useState('all')
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc')
-  const [addedApplications, setAddedApplications] = useState<JobApplication[]>([])
-
-  // Everything below is derived during render rather than stored in state, so
-  // it can't fall out of sync with `data`, `addedApplications` or the controls.
-  const allApplications = [...addedApplications, ...data]
-  const statuses = [...new Set(allApplications.map((app) => app.status))].sort()
-
-  const visibleApplications = allApplications
-    .filter((app) => statusFilter === 'all' || app.status === statusFilter)
-    // `.sort` mutates its array. That's safe here because `.filter` returned a new one.
-    .sort((a, b) => {
-      if (a.dateApplied < b.dateApplied) return sortOrder === 'asc' ? -1 : 1
-      if (a.dateApplied > b.dateApplied) return sortOrder === 'asc' ? 1 : -1
-      return 0
-    })
-
-  function handleAddApplication(application: JobApplication) {
-    setAddedApplications((previous) => [application, ...previous])
-    // Otherwise a new entry could be hidden by the active filter and look lost.
-    setStatusFilter('all')
-  }
-
-  if (error) {
-    return <p>Uh oh! Something went wrong</p>
-  } else if (loading) {
-    return <p>Loading applications...</p>
-  } else {
-    return (
-      <main className="app">
-        <h1>Job Application Dashboard</h1>
-        <details className="job-form-panel">
-          <summary>Log an application</summary>
-          <JobForm onSubmit={handleAddApplication} />
-        </details>
-        <ApplicationControls
-          statuses={statuses}
-          statusFilter={statusFilter}
-          onStatusFilterChange={setStatusFilter}
-          sortOrder={sortOrder}
-          onSortOrderChange={setSortOrder}
-        />
-        <JobList applications={visibleApplications} />
-      </main>
-    )
-  }
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<ApplicationListPage />} />
+        <Route path="applications/new" element={<NewApplicationPage />} />
+        <Route path="applications/:id" element={<ApplicationDetailPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  )
 }
 
 export default App

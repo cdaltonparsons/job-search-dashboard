@@ -9,22 +9,16 @@ interface JobListProps {
  * Renders the applications as a <table>, or a short empty-state message when
  * the list is empty.
  *
- * This compiles and renders as-is, but two things below are deliberately
- * naive. Your Phase 1 job is to fix them:
+ * Each row is keyed by `id`, not by array index. Filtering and sorting change
+ * which item sits at each index, and index keys would make React reuse a row's
+ * DOM (and any state inside it) for a different application.
  *
- * TODO 1 — Empty state: the check below returns `null`, so an empty list
- *   renders nothing. Return a real message (e.g. a <p>) instead.
- *
- * TODO 2 — Keys: the `.map()` uses the array index as the `key`. Switch it
- *   to a stable key (`app.id`) and be able to say what breaks with index
- *   keys on a list that can reorder or lose items. That's the self-check.
- *
- * Angular note: `key` is React's version of `trackBy` — it tells the
+ * Angular note: `key` is React's version of `trackBy`. It tells the
  * reconciler which DOM nodes belong to which data item across renders.
+ *
+ * This component doesn't filter, sort, or know about loading. The page decides
+ * which `applications` to pass in.
  */
-// Phase 3 note: this component doesn't need to change. Filtering and
-// sorting happen in App.tsx, which decides what `applications` array to
-// hand down — same reason it doesn't know about `loading`/`error` either.
 export function JobList({ applications }: JobListProps) {
   if (applications.length === 0) {
     return <p className="empty-list">No Applications yet</p>
