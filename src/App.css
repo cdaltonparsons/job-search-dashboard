@@ -131,6 +131,62 @@
   font-size: 0.875rem;
 }
 
+.status-badge {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge--neutral {
+  color: var(--text-h);
+  border-color: var(--border);
+}
+
+.status-badge--active {
+  color: light-dark(#175cd3, #84adff);
+  border-color: currentColor;
+}
+
+.status-badge--positive {
+  color: light-dark(#067647, #47cd89);
+  border-color: currentColor;
+}
+
+.status-badge--negative {
+  color: light-dark(#b42318, #f97066);
+  border-color: currentColor;
+}
+
+.status-badge--muted {
+  color: var(--text);
+  border-color: var(--border);
+  border-style: dashed;
+}
+
+.status-detail {
+  margin-left: 10px;
+  font-size: 0.875rem;
+}
+
+.edit-form {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.edit-form h2 {
+  margin: 0;
+}
+
+.job-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 .poll-status {
   margin-top: 24px;
   font-size: 0.875rem;

@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { STATUS_LABELS } from '../status'
 import type { ApplicationSummary } from '../utils/summarizeApplications'
 
 interface StatusSummaryProps {
@@ -6,7 +7,7 @@ interface StatusSummaryProps {
 }
 
 /**
- * Summary bar: total, how many heard back, and the top statuses.
+ * Summary bar: total, how many heard back, and the count for each status.
  *
  * Phase 5 fix: `memo` makes React skip re-rendering this component when its
  * props are the same (by reference) as last time. The parent re-renders on
@@ -23,9 +24,9 @@ export const StatusSummary = memo(function StatusSummary({ summary }: StatusSumm
         back
       </p>
       <ul>
-        {summary.byStatus.slice(0, 5).map(({ status, count }) => (
+        {summary.byStatus.map(({ status, count }) => (
           <li key={status}>
-            {status}: {count}
+            {STATUS_LABELS[status]}: {count}
           </li>
         ))}
       </ul>

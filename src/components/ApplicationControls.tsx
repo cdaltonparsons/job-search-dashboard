@@ -1,9 +1,18 @@
+import type { ChangeEvent } from 'react'
+import { APPLICATION_STATUSES, STATUS_LABELS } from '../status'
+import {
+  isSortOrder,
+  isStatusFilter,
+  type SortOrder,
+  type StatusFilter,
+} from '../utils/listFilters'
+
 /**
- * Filter (by status) and sort (by date) controls that sit above the JobList
- * table.
+ * Search, filter (by status), and sort (by date) controls that sit above the
+ * JobList table.
  *
- * This component owns no state. App.tsx holds the current values and decides
- * what they mean; this component displays them and reports changes.
+ * This component owns no state. The list page holds the current values and
+ * decides what they mean; this component displays them and reports changes.
  *
  * Angular note: there's no [(ngModel)] here. Each control gets a `value` from
  * props and an `onChange` that calls back to the parent.
@@ -12,24 +21,34 @@ export interface ApplicationControlsProps {
   /** Free-text search over company and role. */
   query: string
   onQueryChange: (query: string) => void
-  /** The distinct status values to offer, derived from the data in App.tsx. */
-  statuses: string[]
-  /** The selected status, or the sentinel `'all'` for no filter. */
-  statusFilter: string
-  onStatusFilterChange: (status: string) => void
-  sortOrder: 'asc' | 'desc'
-  onSortOrderChange: (order: 'asc' | 'desc') => void
+  statusFilter: StatusFilter
+  onStatusFilterChange: (status: StatusFilter) => void
+  sortOrder: SortOrder
+  onSortOrderChange: (order: SortOrder) => void
 }
 
 export function ApplicationControls({
   query,
   onQueryChange,
-  statuses,
   statusFilter,
   onStatusFilterChange,
   sortOrder,
   onSortOrderChange,
 }: ApplicationControlsProps) {
+  // Phase 6: typed handlers. `event.target.value` is always a plain string, so
+  // a type guard checks it before it's passed on as the narrower type. The old
+  // version used `value as 'asc' | 'desc'`, a cast that would have accepted
+  // anything.
+  function handleStatusChange(event: ChangeEvent<HTMLSelectElement>) {
+    const { value } = event.target
+    if (isStatusFilter(value)) onStatusFilterChange(value)
+  }
+
+  function handleSortChange(event: ChangeEvent<HTMLSelectElement>) {
+    const { value } = event.target
+    if (isSortOrder(value)) onSortOrderChange(value)
+  }
+
   return (
     <div className="application-controls">
       <label>
@@ -38,27 +57,23 @@ export function ApplicationControls({
           type="search"
           value={query}
           placeholder="Company or role"
-          onChange={(e) => onQueryChange(e.target.value)}
+          onChange={(event) => onQueryChange(event.target.value)}
         />
       </label>
       <label>
         Status
-        <select value={statusFilter} onChange={(e) => onStatusFilterChange(e.target.value)}>
+        <select value={statusFilter} onChange={handleStatusChange}>
           <option value="all">All statuses</option>
-          {statuses.map((status) => (
+          {APPLICATION_STATUSES.map((status) => (
             <option key={status} value={status}>
-              {status}
+              {STATUS_LABELS[status]}
             </option>
           ))}
         </select>
       </label>
       <label>
         Date applied
-        <select
-          value={sortOrder}
-          // The cast is safe because the only options below are 'desc' and 'asc'.
-          onChange={(e) => onSortOrderChange(e.target.value as 'asc' | 'desc')}
-        >
+        <select value={sortOrder} onChange={handleSortChange}>
           <option value="desc">Newest first</option>
           <option value="asc">Oldest first</option>
         </select>

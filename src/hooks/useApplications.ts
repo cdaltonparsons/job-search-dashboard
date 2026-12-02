@@ -1,5 +1,5 @@
 import { useOutletContext } from 'react-router'
-import type { JobApplication } from '../types'
+import type { EditableFields, JobApplication } from '../types'
 
 /**
  * What Layout shares with every page rendered inside its <Outlet>.
@@ -10,9 +10,14 @@ import type { JobApplication } from '../types'
  * added on /applications/new would vanish on the way back to /.
  */
 export interface ApplicationsContext {
-  /** Applications added this session first, then the loaded ones. */
+  /** Applications added this session first, then the loaded ones, with edits applied. */
   applications: JobApplication[]
   addApplication: (application: JobApplication) => void
+  /**
+   * `Partial` because a caller may change only some fields: saving a new
+   * status with the same notes passes `{ status }` alone.
+   */
+  updateApplication: (id: string, changes: Partial<EditableFields>) => void
 }
 
 /**

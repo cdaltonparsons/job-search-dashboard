@@ -1,22 +1,32 @@
+import type { ApplicationStatus } from './status'
+
 /**
- * One row from data/job_applications.csv, modeled as a typed object.
+ * One job application.
  *
- * Notes for later phases:
- * - `status` stays a plain `string` for now. Phase 6 tightens it to a
- *   discriminated union so a `switch` over it can be exhaustiveness-checked.
- * - `id` has no column in the CSV. Real datasets have a stable key; we add a
- *   synthetic one so lists have something reorder-safe to key on (Phase 1
- *   self-check) and so Phase 4 can route to /applications/:id.
+ * - `id` has no column in the CSV. The data files carry a synthetic one so
+ *   lists have a stable key and routes can link to /applications/:id.
+ * - `status` is one of seven known values (see status.ts), so a `switch` over
+ *   it can be checked for exhaustiveness. The tracker's original wording, like
+ *   "Applied - viewed by employer", is kept in `statusDetail`.
  */
 export interface JobApplication {
   id: string
   company: string
   role: string
-  /** ISO date, e.g. "2026-08-26". Kept as a string; parse to a Date when needed. */
+  /** ISO date, e.g. "2026-08-26", or '' for leads you haven't applied to yet. */
   dateApplied: string
   source: string
-  status: string
+  status: ApplicationStatus
+  /** The tracker's free-text status, shown on the detail page. */
+  statusDetail: string
   /** ISO date of the most recent change to this application. */
   lastUpdate: string
   notes: string
 }
+
+/**
+ * What the detail page's edit form may change. `Pick` builds it from
+ * JobApplication, so if `notes` were ever renamed or retyped there, this would
+ * follow, or fail to compile, instead of silently drifting.
+ */
+export type EditableFields = Pick<JobApplication, 'status' | 'notes'>

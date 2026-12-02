@@ -4,12 +4,18 @@ import { ApplicationControls } from '../components/ApplicationControls'
 import { JobList } from '../components/JobList'
 import { StatusSummary } from '../components/StatusSummary'
 import { useApplications } from '../hooks/useApplications'
+import {
+  isSortOrder,
+  isStatusFilter,
+  type SortOrder,
+  type StatusFilter,
+} from '../utils/listFilters'
 import { summarizeApplications } from '../utils/summarizeApplications'
 
 /**
  * The list view at "/".
  *
- * The filter and sort live in the URL (?status=Rejected&sort=asc) instead of
+ * The filter and sort live in the URL (?status=rejected&sort=asc) instead of
  * useState. That way they survive a trip to a detail page and back, a refresh
  * keeps them, and a filtered view can be bookmarked or shared. Default values
  * are left out of the URL so the plain list stays at "/".
@@ -23,9 +29,12 @@ export function ApplicationListPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [query, setQuery] = useState('')
 
-  const statusFilter = searchParams.get('status') ?? 'all'
-  // Anything other than 'asc' in the URL (missing, or edited by hand) means newest first.
-  const sortOrder = searchParams.get('sort') === 'asc' ? 'asc' : 'desc'
+  // The URL is user input: anyone can type ?status=banana. The type guards turn
+  // an arbitrary string into the narrow type, or fall back to the default.
+  const statusParam = searchParams.get('status') ?? ''
+  const statusFilter: StatusFilter = isStatusFilter(statusParam) ? statusParam : 'all'
+  const sortParam = searchParams.get('sort') ?? ''
+  const sortOrder: SortOrder = isSortOrder(sortParam) ? sortParam : 'desc'
 
   function updateParam(name: string, value: string, defaultValue: string) {
     setSearchParams(
@@ -59,13 +68,6 @@ export function ApplicationListPage() {
   // hundred rows is cheap. useMemo there would add code without saving work.
   const summary = useMemo(() => summarizeApplications(applications), [applications])
 
-  const statuses = [...new Set(applications.map((app) => app.status))].sort()
-  // A status typed into the URL may not match any application. Keep it in the
-  // dropdown so the select shows what's actually filtering the list.
-  if (statusFilter !== 'all' && !statuses.includes(statusFilter)) {
-    statuses.push(statusFilter)
-  }
-
   const normalizedQuery = query.trim().toLowerCase()
   const visibleApplications = applications
     .filter((app) => statusFilter === 'all' || app.status === statusFilter)
@@ -89,7 +91,6 @@ export function ApplicationListPage() {
       <ApplicationControls
         query={query}
         onQueryChange={setQuery}
-        statuses={statuses}
         statusFilter={statusFilter}
         onStatusFilterChange={(status) => updateParam('status', status, 'all')}
         sortOrder={sortOrder}

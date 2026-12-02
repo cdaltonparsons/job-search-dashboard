@@ -1,43 +1,31 @@
 import { useId, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
+import { APPLICATION_STATUSES, STATUS_LABELS, isApplicationStatus } from '../status'
 import type { JobApplication } from '../types'
+import { getLocalToday } from '../utils/dates'
 
 export interface JobFormProps {
   onSubmit: (application: JobApplication) => void
 }
 
-/** The fields a person fills in. `id` and `lastUpdate` are set on submit. */
-type FormValues = Omit<JobApplication, 'id' | 'lastUpdate'>
+/**
+ * The fields a person fills in. `Omit` derives it from JobApplication, minus
+ * the fields set on submit, so a new field on JobApplication shows up here
+ * automatically (and the compiler then asks for it in EMPTY_VALUES).
+ */
+type FormValues = Omit<JobApplication, 'id' | 'lastUpdate' | 'statusDetail'>
+/** Every field except status, which is a <select> with its own handler. */
+type TextField = Exclude<keyof FormValues, 'status'>
+/** At most one message per field. `Partial` because valid fields have none. */
 type FormErrors = Partial<Record<keyof FormValues, string>>
-
-const STATUS_OPTIONS = [
-  'Applied - awaiting response',
-  'Phone screen scheduled',
-  'Interviewing',
-  'Offer received',
-  'Rejected',
-  'Withdrawn',
-  'Closed - re-apply if interested',
-]
 
 const EMPTY_VALUES: FormValues = {
   company: '',
   role: '',
   dateApplied: '',
   source: '',
-  status: STATUS_OPTIONS[0],
+  status: 'applied',
   notes: '',
-}
-
-/**
- * Today's date as YYYY-MM-DD in the user's timezone. `toISOString()` would use
- * UTC, which is already tomorrow during a US evening.
- */
-function getLocalToday(): string {
-  const now = new Date()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${now.getFullYear()}-${month}-${day}`
 }
 
 function validate(values: FormValues): FormErrors {
@@ -68,12 +56,20 @@ export function JobForm({ onSubmit }: JobFormProps) {
   // useId keeps label and error links unique if this form ever renders twice.
   const formId = useId()
 
-  function handleChange(
-    event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
-  ) {
-    const { name, value } = event.target
+  /**
+   * Phase 6: the generic ties `value`'s type to the field named. Calling
+   * `updateField('status', 'banana')` is a compile error, because
+   * FormValues['status'] is ApplicationStatus, not string. The Phase 3 version
+   * read `event.target.name` (any string) and could write anything anywhere.
+   */
+  function updateField<K extends keyof FormValues>(name: K, value: FormValues[K]) {
     setValues((previous) => ({ ...previous, [name]: value }))
     setErrors((previous) => ({ ...previous, [name]: undefined }))
+  }
+
+  function handleStatusChange(event: ChangeEvent<HTMLSelectElement>) {
+    const { value } = event.target
+    if (isApplicationStatus(value)) updateField('status', value)
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -91,19 +87,21 @@ export function JobForm({ onSubmit }: JobFormProps) {
       dateApplied: values.dateApplied,
       source: values.source.trim(),
       status: values.status,
+      statusDetail: STATUS_LABELS[values.status],
       lastUpdate: values.dateApplied,
       notes: values.notes.trim(),
     })
     setValues(EMPTY_VALUES)
   }
 
-  /** The props every field shares, so each control stays controlled and labelled. */
-  function fieldProps(name: keyof FormValues) {
+  /** Shared props for text fields, so each stays controlled and labelled. */
+  function fieldProps(name: TextField) {
     return {
       id: `${formId}-${name}`,
       name,
       value: values[name],
-      onChange: handleChange,
+      onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+        updateField(name, event.target.value),
       'aria-invalid': errors[name] ? true : undefined,
       'aria-describedby': errors[name] ? `${formId}-${name}-error` : undefined,
     }
@@ -143,10 +141,15 @@ export function JobForm({ onSubmit }: JobFormProps) {
       </div>
       <div className="field">
         <label htmlFor={`${formId}-status`}>Status</label>
-        <select {...fieldProps('status')}>
-          {STATUS_OPTIONS.map((status) => (
+        <select
+          id={`${formId}-status`}
+          name="status"
+          value={values.status}
+          onChange={handleStatusChange}
+        >
+          {APPLICATION_STATUSES.map((status) => (
             <option key={status} value={status}>
-              {status}
+              {STATUS_LABELS[status]}
             </option>
           ))}
         </select>

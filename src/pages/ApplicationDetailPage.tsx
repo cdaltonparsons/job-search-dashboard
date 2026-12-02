@@ -1,6 +1,9 @@
 import { Link, useParams } from 'react-router'
+import { EditApplicationForm } from '../components/EditApplicationForm'
+import { StatusBadge } from '../components/StatusBadge'
 import { useApplications } from '../hooks/useApplications'
 import { useStatusPolling } from '../hooks/useStatusPolling'
+import { STATUS_LABELS } from '../status'
 
 /**
  * The detail view at "/applications/:id".
@@ -12,7 +15,7 @@ import { useStatusPolling } from '../hooks/useStatusPolling'
  */
 export function ApplicationDetailPage() {
   const { id } = useParams<{ id: string }>()
-  const { applications } = useApplications()
+  const { applications, updateApplication } = useApplications()
   const application = applications.find((app) => app.id === id)
   // Hooks must run on every render, in the same order, so this call has to
   // come before the early return below. Passing undefined skips polling for
@@ -31,6 +34,10 @@ export function ApplicationDetailPage() {
     )
   }
 
+  // Show the tracker's original wording only when it adds something beyond
+  // the badge, e.g. "Applied - viewed by employer" next to "Applied".
+  const showDetail = application.statusDetail !== STATUS_LABELS[application.status]
+
   return (
     <article className="application-detail">
       <p>
@@ -40,9 +47,12 @@ export function ApplicationDetailPage() {
       <p className="detail-role">{application.role}</p>
       <dl className="detail-fields">
         <dt>Status</dt>
-        <dd>{application.status}</dd>
+        <dd>
+          <StatusBadge status={application.status} />
+          {showDetail && <span className="status-detail">{application.statusDetail}</span>}
+        </dd>
         <dt>Date applied</dt>
-        <dd>{application.dateApplied}</dd>
+        <dd>{application.dateApplied || 'Not applied yet'}</dd>
         <dt>Last update</dt>
         <dd>{application.lastUpdate}</dd>
         <dt>Source</dt>
@@ -50,6 +60,11 @@ export function ApplicationDetailPage() {
         <dt>Notes</dt>
         <dd>{application.notes || 'None'}</dd>
       </dl>
+      <EditApplicationForm
+        key={application.id}
+        application={application}
+        onSave={(changes) => updateApplication(application.id, changes)}
+      />
       <p className="poll-status">
         {lastChecked
           ? `Status last checked at ${lastChecked.toLocaleTimeString()}`

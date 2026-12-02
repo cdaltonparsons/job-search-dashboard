@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import type { JobApplication } from '../types'
+import { StatusBadge } from './StatusBadge'
 
 interface JobRowProps {
   application: JobApplication
@@ -21,7 +22,9 @@ export function JobRow({ application }: JobRowProps) {
       </td>
       <td>{application.role}</td>
       <td>{application.dateApplied}</td>
-      <td>{application.status}</td>
+      <td>
+        <StatusBadge status={application.status} />
+      </td>
       <td>{application.source}</td>
     </tr>
   )
