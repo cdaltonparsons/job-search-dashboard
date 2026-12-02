@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { useApplications } from '../hooks/useApplications'
+import { useStatusPolling } from '../hooks/useStatusPolling'
 
 /**
  * The detail view at "/applications/:id".
@@ -13,6 +14,10 @@ export function ApplicationDetailPage() {
   const { id } = useParams<{ id: string }>()
   const { applications } = useApplications()
   const application = applications.find((app) => app.id === id)
+  // Hooks must run on every render, in the same order, so this call has to
+  // come before the early return below. Passing undefined skips polling for
+  // an unknown id.
+  const lastChecked = useStatusPolling(application?.id)
 
   if (!application) {
     return (
@@ -45,6 +50,11 @@ export function ApplicationDetailPage() {
         <dt>Notes</dt>
         <dd>{application.notes || 'None'}</dd>
       </dl>
+      <p className="poll-status">
+        {lastChecked
+          ? `Status last checked at ${lastChecked.toLocaleTimeString()}`
+          : 'Checking for status updates…'}
+      </p>
     </article>
   )
 }

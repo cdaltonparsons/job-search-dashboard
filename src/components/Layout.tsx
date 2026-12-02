@@ -16,6 +16,12 @@ export function Layout() {
   const { data, loading, error } = useJobApplications()
   const [addedApplications, setAddedApplications] = useState<JobApplication[]>([])
 
+  // Phase 5 note: these are rebuilt on each Layout render without useMemo, on
+  // purpose. Layout only re-renders when the data loads or an application is
+  // added, and then the array really has changed. Navigation does NOT
+  // re-render Layout: its route element never changes and it reads no router
+  // state, so React skips it (measured with a render counter). Memoizing here
+  // would add code and save nothing.
   const context: ApplicationsContext = {
     applications: [...addedApplications, ...data],
     addApplication: (application) => {

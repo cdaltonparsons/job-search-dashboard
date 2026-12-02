@@ -1,8 +1,9 @@
 // Converts the private tracker CSV into the JSON shape the app loads.
 //
-//   npm run data:private
+//   npm run data:private                                     # data/job_applications.csv
+//   npm run data:private -- data/job_applications_gmail.csv  # any other CSV
 //
-// Input:  data/job_applications.csv            (gitignored, real data)
+// Input:  a CSV in data/                       (gitignored, real data)
 // Output: public/private/job_applications.json (gitignored, real data)
 //
 // Both paths are private. The public demo data lives in
@@ -13,7 +14,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const inputPath = resolve(root, 'data/job_applications.csv')
+const inputPath = resolve(root, process.argv[2] ?? 'data/job_applications.csv')
 const outputPath = resolve(root, 'public/private/job_applications.json')
 
 /**

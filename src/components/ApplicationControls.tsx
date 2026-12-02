@@ -9,6 +9,9 @@
  * props and an `onChange` that calls back to the parent.
  */
 export interface ApplicationControlsProps {
+  /** Free-text search over company and role. */
+  query: string
+  onQueryChange: (query: string) => void
   /** The distinct status values to offer, derived from the data in App.tsx. */
   statuses: string[]
   /** The selected status, or the sentinel `'all'` for no filter. */
@@ -19,6 +22,8 @@ export interface ApplicationControlsProps {
 }
 
 export function ApplicationControls({
+  query,
+  onQueryChange,
   statuses,
   statusFilter,
   onStatusFilterChange,
@@ -27,6 +32,15 @@ export function ApplicationControls({
 }: ApplicationControlsProps) {
   return (
     <div className="application-controls">
+      <label>
+        Search
+        <input
+          type="search"
+          value={query}
+          placeholder="Company or role"
+          onChange={(e) => onQueryChange(e.target.value)}
+        />
+      </label>
       <label>
         Status
         <select value={statusFilter} onChange={(e) => onStatusFilterChange(e.target.value)}>

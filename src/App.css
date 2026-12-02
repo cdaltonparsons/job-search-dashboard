@@ -114,9 +114,32 @@
   color: var(--text-h);
 }
 
+.status-summary {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.status-summary ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.poll-status {
+  margin-top: 24px;
+  font-size: 0.875rem;
+}
+
 .job-form input,
 .job-form select,
 .job-form textarea,
+.application-controls input,
 .application-controls select,
 .job-form button {
   font: inherit;
