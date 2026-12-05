@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { JobForm } from '../components/JobForm'
+import { PageHeading } from '../components/PageHeading'
 import { useApplications } from '../hooks/useApplications'
 import type { JobApplication } from '../types'
 
@@ -24,7 +25,7 @@ export function NewApplicationPage() {
 
   return (
     <>
-      <h1>Log an application</h1>
+      <PageHeading>Log an application</PageHeading>
       <JobForm onSubmit={handleSubmit} />
     </>
   )

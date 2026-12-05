@@ -6,6 +6,7 @@ import { STATUS_LABELS } from '../status'
 import type { EditableFields, JobApplication } from '../types'
 import { assertNever } from '../utils/assertNever'
 import { getLocalToday } from '../utils/dates'
+import { RouteFocus } from './RouteFocus'
 
 /** An edit saved on the detail page, plus the bookkeeping fields it touches. */
 type SavedEdit = Partial<EditableFields & Pick<JobApplication, 'statusDetail' | 'lastUpdate'>>
@@ -55,10 +56,12 @@ export function Layout() {
     // Each case sees `request` narrowed to one member of FetchState, so
     // `request.error` only compiles in the 'error' case.
     switch (request.status) {
+      // role="status" and role="alert" are live regions: screen readers announce
+      // their text when it appears, politely (status) or right away (alert).
       case 'loading':
-        return <p>Loading applications...</p>
+        return <p role="status">Loading applications...</p>
       case 'error':
-        return <p>Uh oh! Something went wrong: {request.error.message}</p>
+        return <p role="alert">Uh oh! Something went wrong: {request.error.message}</p>
       case 'success':
         return <Outlet context={context} />
       default:
@@ -68,6 +71,12 @@ export function Layout() {
 
   return (
     <div className="app">
+      {/* First thing in the Tab order, hidden until focused. Keyboard users can
+          jump past the header instead of tabbing through it on every page. */}
+      <a href="#main" className="skip-link">
+        Skip to main content
+      </a>
+      <RouteFocus />
       <header className="app-header">
         <Link to="/" className="app-name">
           Job Application Dashboard
@@ -86,7 +95,10 @@ export function Layout() {
           </ul>
         </nav>
       </header>
-      <main>{renderContent()}</main>
+      {/* tabIndex={-1} so the skip link can move focus here, not just scroll. */}
+      <main id="main" tabIndex={-1}>
+        {renderContent()}
+      </main>
     </div>
   )
 }

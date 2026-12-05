@@ -61,12 +61,38 @@
 
 /* NavLink adds aria-current="page" to the link for the current route. */
 .nav-links a[aria-current='page'] {
-  color: var(--accent);
+  color: var(--link);
   font-weight: 600;
 }
 
-.app a {
-  color: var(--accent);
+/* Off-screen until it receives keyboard focus, then shown at the top left. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--link);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.result-count {
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  grid-column: 1 / -1;
 }
 
 .detail-role {
@@ -182,7 +208,7 @@
   margin: 0;
 }
 
-.job-form button:disabled {
+.job-form button[aria-disabled='true'] {
   cursor: not-allowed;
   opacity: 0.5;
 }

@@ -3,6 +3,11 @@ import { JobRow } from './JobRow'
 
 interface JobListProps {
   applications: JobApplication[]
+  /**
+   * Read by screen readers as the table's name when they reach it. Visually
+   * hidden, because the page heading and controls already say this on screen.
+   */
+  caption: string
 }
 
 /**
@@ -19,13 +24,14 @@ interface JobListProps {
  * This component doesn't filter, sort, or know about loading. The page decides
  * which `applications` to pass in.
  */
-export function JobList({ applications }: JobListProps) {
+export function JobList({ applications, caption }: JobListProps) {
   if (applications.length === 0) {
-    return <p className="empty-list">No Applications yet</p>
+    return <p className="empty-list">No applications match.</p>
   }
 
   return (
     <table className="job-list">
+      <caption className="visually-hidden">{caption}</caption>
       <thead>
         <tr>
           <th scope="col">Company</th>

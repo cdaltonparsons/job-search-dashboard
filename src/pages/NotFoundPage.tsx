@@ -1,10 +1,11 @@
 import { Link } from 'react-router'
+import { PageHeading } from '../components/PageHeading'
 
 /** Rendered by the catch-all `*` route for any URL no other route matches. */
 export function NotFoundPage() {
   return (
     <>
-      <h1>Page not found</h1>
+      <PageHeading>Page not found</PageHeading>
       <p>
         <Link to="/">Back to applications</Link>
       </p>
