@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { APPLICATION_STATUSES, STATUS_LABELS, isApplicationStatus } from '../status'
 import type { JobApplication } from '../types'
 import { getLocalToday } from '../utils/dates'
@@ -18,6 +19,9 @@ type FormValues = Omit<JobApplication, 'id' | 'lastUpdate' | 'statusDetail'>
 type TextField = Exclude<keyof FormValues, 'status'>
 /** At most one message per field. `Partial` because valid fields have none. */
 type FormErrors = Partial<Record<keyof FormValues, string>>
+
+/** Fields that can have errors, in on-screen order, for "focus the first one". */
+const VALIDATED_FIELDS: TextField[] = ['company', 'role', 'dateApplied', 'source']
 
 const EMPTY_VALUES: FormValues = {
   company: '',
@@ -77,8 +81,20 @@ export function JobForm({ onSubmit }: JobFormProps) {
     event.preventDefault()
 
     const nextErrors = validate(values)
-    setErrors(nextErrors)
-    if (Object.keys(nextErrors).length > 0) return
+    const firstInvalid = VALIDATED_FIELDS.find((name) => nextErrors[name])
+    if (firstInvalid) {
+      // Phase 7: move focus to the first invalid field, so keyboard and screen
+      // reader users land on the problem. A screen reader then reads its label
+      // and, through aria-describedby, its error message.
+      //
+      // flushSync renders the error messages immediately. Without it React
+      // would render them after this handler returns, and focus would arrive
+      // before the message it's supposed to announce exists.
+      flushSync(() => setErrors(nextErrors))
+      document.getElementById(`${formId}-${firstInvalid}`)?.focus()
+      return
+    }
+    setErrors({})
 
     onSubmit({
       id: crypto.randomUUID(),

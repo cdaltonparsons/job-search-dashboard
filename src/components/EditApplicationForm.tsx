@@ -15,7 +15,7 @@ interface EditApplicationFormProps {
  * - EditableFields is `Pick<JobApplication, 'status' | 'notes'>`, the subset
  *   this form is allowed to touch.
  * - `onSave` takes `Partial<EditableFields>`: only the fields that actually
- *   changed are sent, and Save is disabled when nothing did.
+ *   changed are sent, and saving does nothing when nothing did.
  *
  * The detail page renders this with `key={application.id}`, so moving to a
  * different application starts a fresh form instead of keeping stale values.
@@ -25,6 +25,7 @@ export function EditApplicationForm({ application, onSave }: EditApplicationForm
     status: application.status,
     notes: application.notes,
   })
+  const [saved, setSaved] = useState(false)
   const formId = useId()
 
   const changes: Partial<EditableFields> = {}
@@ -36,17 +37,21 @@ export function EditApplicationForm({ application, onSave }: EditApplicationForm
     const { value } = event.target
     if (isApplicationStatus(value)) {
       setValues((previous) => ({ ...previous, status: value }))
+      setSaved(false)
     }
   }
 
   function handleNotesChange(event: ChangeEvent<HTMLTextAreaElement>) {
     const { value } = event.target
     setValues((previous) => ({ ...previous, notes: value }))
+    setSaved(false)
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (hasChanges) onSave(changes)
+    if (!hasChanges) return
+    onSave(changes)
+    setSaved(true)
   }
 
   return (
@@ -71,9 +76,21 @@ export function EditApplicationForm({ application, onSave }: EditApplicationForm
           onChange={handleNotesChange}
         />
       </div>
-      <button type="submit" disabled={!hasChanges}>
-        Save changes
-      </button>
+      <div className="form-actions">
+        {/*
+          Phase 7: aria-disabled, not disabled. A disabled button is removed
+          from the Tab order, so keyboard and screen reader users can't find it
+          or learn why it's off. aria-disabled keeps it focusable and announced
+          as "dimmed"/"unavailable", and handleSubmit ignores it.
+        */}
+        <button type="submit" aria-disabled={!hasChanges}>
+          Save changes
+        </button>
+        {/* Always mounted so screen readers notice when the text appears. */}
+        <p role="status" className="save-status">
+          {saved ? 'Changes saved.' : ''}
+        </p>
+      </div>
     </form>
   )
 }

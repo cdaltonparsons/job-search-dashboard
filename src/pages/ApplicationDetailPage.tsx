@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { EditApplicationForm } from '../components/EditApplicationForm'
+import { PageHeading } from '../components/PageHeading'
 import { StatusBadge } from '../components/StatusBadge'
 import { useApplications } from '../hooks/useApplications'
 import { useStatusPolling } from '../hooks/useStatusPolling'
@@ -25,7 +26,7 @@ export function ApplicationDetailPage() {
   if (!application) {
     return (
       <>
-        <h1>Application not found</h1>
+        <PageHeading>Application not found</PageHeading>
         <p>No application matches “{id}”.</p>
         <p>
           <Link to="/">Back to applications</Link>
@@ -41,9 +42,12 @@ export function ApplicationDetailPage() {
   return (
     <article className="application-detail">
       <p>
-        <Link to="/">← Back to applications</Link>
+        <Link to="/">
+          {/* Decorative: without aria-hidden, screen readers say "left arrow". */}
+          <span aria-hidden="true">← </span>Back to applications
+        </Link>
       </p>
-      <h1>{application.company}</h1>
+      <PageHeading>{application.company}</PageHeading>
       <p className="detail-role">{application.role}</p>
       <dl className="detail-fields">
         <dt>Status</dt>

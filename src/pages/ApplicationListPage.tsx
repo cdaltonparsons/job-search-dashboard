@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { ApplicationControls } from '../components/ApplicationControls'
 import { JobList } from '../components/JobList'
+import { PageHeading } from '../components/PageHeading'
 import { StatusSummary } from '../components/StatusSummary'
 import { useApplications } from '../hooks/useApplications'
 import {
@@ -84,9 +85,11 @@ export function ApplicationListPage() {
       return 0
     })
 
+  const sortDescription = sortOrder === 'desc' ? 'newest first' : 'oldest first'
+
   return (
     <>
-      <h1>Applications</h1>
+      <PageHeading>Applications</PageHeading>
       <StatusSummary summary={summary} />
       <ApplicationControls
         query={query}
@@ -96,7 +99,19 @@ export function ApplicationListPage() {
         sortOrder={sortOrder}
         onSortOrderChange={(order) => updateParam('sort', order, 'desc')}
       />
-      <JobList applications={visibleApplications} />
+      {/*
+        A live region: when filtering or searching changes the count, screen
+        readers announce the new text after the user pauses. Without it, the
+        table changes silently for anyone who can't see it. The element must
+        stay mounted (only its text changes), or there's nothing to announce from.
+      */}
+      <p role="status" className="result-count">
+        Showing {visibleApplications.length} of {applications.length} applications
+      </p>
+      <JobList
+        applications={visibleApplications}
+        caption={`Job applications, sorted by date applied, ${sortDescription}`}
+      />
     </>
   )
 }
